@@ -1,0 +1,17 @@
+{
+  "name": "com.psigenvision.utilities.core",
+  "displayName": "Unity Core C# Utilities",
+  "version": "0.1.0",
+  "author": {
+    "name": "David Kokoski",
+    "description": "A suite of Unity C# utilities for foundational tasks and helpers\u2014randomization, combinatorics, editor scripting, and more!",
+    "email": "kokogamedev@gmail.com"
+  },
+  "samples": [
+    {
+      "displayName": "Sorted List Utils Test",
+      "description": "An example of the sorted list extension methods implemented using custom testing script.",
+      "path": "Samples~/Sorted List Example"
+    }
+  ]
+}
