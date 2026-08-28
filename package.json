@@ -1,10 +1,10 @@
 {
   "name": "com.psigenvision.utilities.core",
   "displayName": "Unity Core C# Utilities",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "David Kokoski",
-    "description": "A suite of Unity C# utilities for foundational tasks and helpers\u2014randomization, combinatorics, editor scripting, and more!",
+    "description": "A suite of Unity C# utilities for foundational tasks and helpers—randomization, combinatorics, editor scripting, and more!",
     "email": "kokogamedev@gmail.com"
   },
   "samples": [
