@@ -102,8 +102,8 @@ editor helper -
 - Add documentaiton for the new suite of editor scripting utilities.
 
 ---
-## [0.1.3] - 2026-12-07
+## [0.1.4] - 2026-12-07
 
-#### Fix: `VectorMath.Project2DToPlane`
-- Corrected incorrect parameter types of ProjectToPlane: xAxis2D and yAxis2D are declared as Vector2 instead of Vector3.
+#### Fix: `VectorMath.Project2DToPlane` and `VectorExtensions.ProjectToPlane/Unsafe`
+- Corrected incorrect parameter types of ProjectToPlane: xAxis2D and yAxis2D are declared as Vector2 instead of Vector3. Changed to Vector3.
 ---

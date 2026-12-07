@@ -66,22 +66,22 @@ namespace PsigenVision.Utilities
             => vector2.x * xAxis3D + vector2.y * yAxis3D;
         
         /// <summary>
-        /// Projects a 2D vector onto a 3D plane using specified 2D axes and the plane's normal vector.
+        /// Projects a two-dimensional vector into three-dimensional space using the specified axes after projecting those axes onto a plane.
         /// </summary>
-        /// <param name="vector2">The 2D vector to be projected onto the plane.</param>
-        /// <param name="xAxis2D">The 2D x-axis vector to define the plane alignment.</param>
-        /// <param name="yAxis2D">The 2D y-axis vector to define the plane alignment.</param>
-        /// <param name="planeNormal">The normal vector of the target plane for projection.</param>
-        /// <returns>Returns the resulting 3D vector after projecting the 2D vector onto the plane.</returns>
         /// <remarks>
         /// Normalizes the resulting vectors from the projection before scaling and summing them based on the input Vector2
         /// </remarks>
+        /// <param name="vector2">The two-dimensional vector to project.</param>
+        /// <param name="xAxis3D">The three-dimensional axis used for the vector's x component before being projected onto the plane.</param>
+        /// <param name="yAxis3D">The three-dimensional axis used for the vector's y component before being projected onto the plane.</param>
+        /// <param name="planeNormal">The normal vector of the plane onto which the axes are projected.</param>
+        /// <returns>Returns the resulting three-dimensional vector constrained to the plane defined by the specified normal.</returns>
         /*
          * it projects 2D directions (xDirection and yDirection) onto a 3D space along a plane defined by projectedPlaneNormal. It normalizes the resulting vectors from the projection before scaling and summing them based on the input Vector2.
          */
-        public static Vector3 ProjectToPlane(this Vector2 vector2, Vector2 xAxis2D, Vector2 yAxis2D, Vector3 planeNormal) 
-            => vector2.x * Vector3.ProjectOnPlane(xAxis2D, planeNormal).normalized 
-               + vector2.y * Vector3.ProjectOnPlane(yAxis2D, planeNormal).normalized; // Projects a 2D vector onto a 3D plane along specified axes
+        public static Vector3 ProjectToPlane(this Vector2 vector2, Vector3 xAxis3D, Vector3 yAxis3D, Vector3 planeNormal) 
+            => vector2.x * Vector3.ProjectOnPlane(xAxis3D, planeNormal).normalized 
+               + vector2.y * Vector3.ProjectOnPlane(yAxis3D, planeNormal).normalized; // Projects a 2D vector onto a 3D plane along specified axes
 
 
         /// <summary>
@@ -167,22 +167,22 @@ namespace PsigenVision.Utilities
             => vector2.x * xAxis3D + vector2.y * yAxis3D;
         
         /// <summary>
-        /// Projects a 2D vector onto a 3D plane using specified 2D axes and the plane's normal vector.
+        /// Projects a two-dimensional vector into three-dimensional space using the specified axes after projecting those axes onto a plane.
         /// </summary>
-        /// <param name="vector2">The 2D vector to be projected onto the plane.</param>
-        /// <param name="xAxis2D">The 2D x-axis vector to define the plane alignment.</param>
-        /// <param name="yAxis2D">The 2D y-axis vector to define the plane alignment.</param>
-        /// <param name="planeNormal">The normal vector of the target plane for projection.</param>
-        /// <returns>Returns the resulting 3D vector after projecting the 2D vector onto the plane.</returns>
         /// <remarks>
         /// Normalizes the resulting vectors from the projection before scaling and summing them based on the input Vector2
         /// </remarks>
+        /// <param name="vector2">The two-dimensional vector to project.</param>
+        /// <param name="xAxis3D">The three-dimensional axis used for the vector's x component before being projected onto the plane.</param>
+        /// <param name="yAxis3D">The three-dimensional axis used for the vector's y component before being projected onto the plane.</param>
+        /// <param name="planeNormal">The normal vector of the plane onto which the axes are projected.</param>
+        /// <returns>Returns the resulting three-dimensional vector constrained to the plane defined by the specified normal.</returns>
         /*
          * it projects 2D directions (xDirection and yDirection) onto a 3D space along a plane defined by projectedPlaneNormal. It normalizes the resulting vectors from the projection before scaling and summing them based on the input Vector2.
          */
-        public static Vector3 ProjectToPlaneUnsafe(this Vector2 vector2, Vector2 xAxis2D, Vector2 yAxis2D, Vector3 planeNormal) 
-            => vector2.x * Vector3.ProjectOnPlane(xAxis2D, planeNormal).normalized 
-               + vector2.y * Vector3.ProjectOnPlane(yAxis2D, planeNormal).normalized; // Projects a 2D vector onto a 3D plane along specified axes
+        public static Vector3 ProjectToPlaneUnsafe(this Vector2 vector2, Vector3 xAxis3D, Vector3 yAxis3D, Vector3 planeNormal) 
+            => vector2.x * Vector3.ProjectOnPlane(xAxis3D, planeNormal).normalized 
+               + vector2.y * Vector3.ProjectOnPlane(yAxis3D, planeNormal).normalized; // Projects a 2D vector onto a 3D plane along specified axes
 
         #endregion
     }

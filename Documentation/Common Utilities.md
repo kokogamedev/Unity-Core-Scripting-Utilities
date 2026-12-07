@@ -699,7 +699,7 @@ public class Example : MonoBehaviour
 
 ##### Definition:
 ```csharp
-public static Vector3 Project2DToPlane(Vector2 vector2, Vector2 xAxis2D, Vector2 yAxis2D, Vector3 planeNormal)
+public static Vector3 Project2DToPlane(Vector2 vector2, Vector3 xAxis3D, Vector3 yAxis3D, Vector3 planeNormal)
 ```
 
 ##### Summary:
@@ -817,11 +817,11 @@ public class Example : MonoBehaviour
     void Start()
     {
         Vector2 input = new Vector2(1, -2);
-        Vector2 xAxis2D = new Vector2(1, 0);
-        Vector2 yAxis2D = new Vector2(0, 1);
+        Vector2 xAxis3D = new Vector3(1, 0, 0);
+        Vector2 yAxis3D = new Vector3(0, 1, 0);
         Vector3 planeNormal = Vector3.up;
 
-        Vector3 planeProjection = VectorMath.Project2DToPlane(input, xAxis2D, yAxis2D, planeNormal);
+        Vector3 planeProjection = VectorMath.Project2DToPlane(input, xAxis3D, yAxis3D, planeNormal);
 
         Debug.Log($"Projected Vector3 onto Plane: {planeProjection}");
     }
