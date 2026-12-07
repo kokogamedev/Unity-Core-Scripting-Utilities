@@ -295,6 +295,14 @@ namespace PsigenVision.Utilities.Editor
             };
         
         /// <summary>
+        /// Retrieves the string value of the wrapped <see cref="SerializedProperty"/> if its type is
+        /// <see cref="SerializedPropertyType.String"/>. If the property is not of type string,
+        /// returns a textual representation of the value contained in the property based on its type
+        /// </summary>
+        public static string GetText(this SerializedProperty property) => 
+            property.propertyType == SerializedPropertyType.String ? property.stringValue : property.GetValueText();
+        
+        /// <summary>
         /// Retrieves a FieldInfo object for a field within a type, including fields in nested types,
         /// by traversing the specified dot-separated path of fields.
         /// </summary>
@@ -335,5 +343,13 @@ namespace PsigenVision.Utilities.Editor
         /// <param name="value">The value to assign to the field represented by the serialized property.</param>
         public static void SetValue(this SerializedProperty property, object value) =>
             property.GetFieldViaPath().SetValue(property.serializedObject.targetObject, value);
+
+        /// <summary>
+        /// Determines whether the system type of a SerializedProperty matches the specified generic type T.
+        /// </summary>
+        /// <typeparam name="T">The type to compare against the system type of the SerializedProperty.</typeparam>
+        /// <param name="property">The SerializedProperty whose system type is being compared.</param>
+        /// <returns>True if the system type of the SerializedProperty matches the specified type; otherwise, false.</returns>
+        public static bool TypeMatch<T>(SerializedProperty property) => typeof(T) == property.GetSystemType();
     }
 }

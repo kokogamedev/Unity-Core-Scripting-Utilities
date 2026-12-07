@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
 namespace PsigenVision.Utilities
@@ -114,5 +115,69 @@ namespace PsigenVision.Utilities
                     .Replace("\f", @"\f");  // Form feed
             }
         }
+
+        /// <summary>
+        /// Determines whether the specified string matches any reserved C# keyword.
+        /// </summary>
+        /// <param name="s">The string to check against the list of reserved C# keywords.</param>
+        /// <returns>True if the string is a reserved C# keyword; otherwise, false.</returns>
+        private static bool IsCSharpKeyword(this string s)
+        {
+            // Set of C# keywords for O(1) lookup
+            return new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            {
+                "abstract", "as", "base", "bool", "break", "byte", "case", "catch", "char", "checked",
+                "class", "const", "continue", "decimal", "default", "delegate", "do", "double", "else",
+                "enum", "event", "explicit", "extern", "false", "finally", "fixed", "float", "for",
+                "foreach", "goto", "if", "implicit", "in", "int", "interface", "internal", "is", "lock",
+                "long", "namespace", "new", "null", "object", "operator", "out", "override", "params",
+                "private", "protected", "public", "readonly", "ref", "return", "sbyte", "sealed", "short",
+                "sizeof", "stackalloc", "static", "string", "struct", "switch", "this", "throw", "true",
+                "try", "typeof", "uint", "ulong", "unchecked", "unsafe", "ushort", "using", "virtual",
+                "void", "volatile", "while"
+            }.Contains(s);
+        }
+
+        /// <summary>
+        /// Sanitizes a string assuming it is meant to be a C# member name by replacing invalid C# member name characters with a specified replacement.
+        /// If the resulting string starts with a digit, an underscore is prepended to ensure validity.
+        /// </summary>
+        /// <param name="s">The input string to sanitize.</param>
+        /// <param name="replacement">The string to replace invalid characters with. Defaults to an underscore ('_').</param>
+        /// <returns>A sanitized string that adheres to C# member naming rules.</returns>
+        public static string SanitizeInvalidCsharpCharacters(this string s, string replacement = "_")
+        {
+            s = Regex.Replace(s, RegexPatterns.Csharp.memberCharacters, replacement);
+            // Step 2: If it starts with a digit, prepend '_'
+            if (char.IsDigit(s[0]))
+            {
+                s = "_" + s;
+            }
+            return s;
+        }
+
+        /// <summary>
+        /// Ensures the provided string does not conflict with reserved C# keywords by appending or prepending a specified string.
+        /// </summary>
+        /// <param name="s">The string to sanitize for keyword conflicts.</param>
+        /// <param name="appender">The string to append or prepend if the input is a C# keyword. Defaults to an underscore ("_").</param>
+        /// <param name="prependInstead">When set to true, prepends the appender to the input instead of appending it. Defaults to false.</param>
+        /// <returns>The sanitized string, modified if it was a C# keyword to avoid conflicts.</returns>
+        public static string SanitizeCsharpKeywords(this string s, string appender = "_", bool prependInstead = false)
+        {
+            if (s.IsCSharpKeyword())
+                return (prependInstead) ? appender += s : s += appender;
+            return s;
+        }
+
+        /// <summary>
+        /// Replaces all whitespace characters in the provided string with a specified replacement string.
+        /// This ensures that the resulting string does not contain any spaces or other whitespace characters.
+        /// </summary>
+        /// <param name="s">The input string from which whitespace characters will be sanitized.</param>
+        /// <param name="replacement">The string to replace each whitespace character. Defaults to "_".</param>
+        /// <returns>A new string with all whitespace characters replaced by the specified replacement string.</returns>
+        public static string SanitizeWhitespaces(this string s, string replacement = "_") =>
+            s.Replace(" ", replacement);
     }
 }
