@@ -707,8 +707,8 @@ Projects a 2D vector onto a 3D plane defined by specified 2D axis orientations (
 
 ##### Parameters:
 - `Vector2 vector2`: The 2D vector to project onto the plane.
-- `Vector2 xAxis2D`: The 2D x-axis direction defining the alignment of the plane in 3D.
-- `Vector2 yAxis2D`: The 2D y-axis direction defining the alignment of the plane in 3D.
+- `Vector2 xAxis2D`: The 3D x-axis direction defining the alignment of the plane in 3D.
+- `Vector2 yAxis2D`: The 3D y-axis direction defining the alignment of the plane in 3D.
 - `Vector3 planeNormal`: The normal vector of the target plane.
 
 ##### Returns:
@@ -727,11 +727,11 @@ public class Example : MonoBehaviour
     void Start()
     {
         Vector2 input = new Vector2(3, -1);
-        Vector2 xAxis2D = new Vector2(1, 0); // X direction (2D)
-        Vector2 yAxis2D = new Vector2(0, 1); // Y direction (2D)
+        Vector2 xAxis3D = new Vector3(1, 0, 0); // X direction (2D)
+        Vector2 yAxis3D = new Vector2(0, 1, 0); // Y direction (3D)
         Vector3 planeNormal = Vector3.forward; // Normal vector of the target plane
 
-        Vector3 projectedResult = VectorMath.Project2DToPlane(input, xAxis2D, yAxis2D, planeNormal);
+        Vector3 projectedResult = VectorMath.Project2DToPlane(input, xAxis3D, yAxis3D, planeNormal);
 
         Debug.Log($"Projected Vector: {projectedResult}");
     }
