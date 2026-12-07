@@ -558,6 +558,26 @@ The `PsigenVision.Utilities.VectorMath` class provides utility methods to work w
 
 ---
 
+#### **GetAngleOnPlane**
+
+##### Definition:
+```csharp
+public static float GetAngleOnPlane(Vector3 vector1, Vector3 vector2, Vector3 planeNormal)
+```
+
+##### Summary:
+Calculates the signed angle in degrees between two vectors relative to the specified plane normal.
+
+##### Parameters:
+- `Vector3 vector1`: The first vector used to determine the angle.
+- `Vector3 vector2`: The second vector used to determine the angle.
+- `Vector3 planeNormal`: The normal vector of the plane on which the angle is calculated.
+
+##### Returns:
+- `float`: Returns the signed angle in degrees between the two vectors on the specified plane
+
+---
+
 #### **GetProjectedVector/GetProjectedVectorUnsafe Method**
 
 ##### Definition:

@@ -1,4 +1,5 @@
 ﻿using System.Numerics;
+using UnityEngine;
 using Vector2 = UnityEngine.Vector2;
 using Vector3 = UnityEngine.Vector3;
 
@@ -8,6 +9,21 @@ namespace PsigenVision.Utilities
 	{
 		#region Safe Methods
 
+		/// <summary>
+		/// Calculates the signed angle in degrees between two vectors relative to the specified plane normal.
+		/// </summary>
+		/// <param name="vector1">The first vector used to determine the angle.</param>
+		/// <param name="vector2">The second vector used to determine the angle.</param>
+		/// <param name="planeNormal">The normal vector of the plane used to determine the sign of the angle.</param>
+		/// <returns>Returns the signed angle in degrees between the two vectors on the specified plane.</returns>
+		public static float GetAngleOnPlane(Vector3 vector1, Vector3 vector2, Vector3 planeNormal)
+		{
+			var angle = Vector3.Angle(vector1, vector2);
+			//If the direction of the normal vector of the plane formed by the two vectors is opposite to the direction of the plane onto which our angle is being calculated, the angle will be negative
+			var sign = Mathf.Sign(Vector3.Dot(planeNormal, Vector3.Cross(vector1, vector2)));
+			return angle * sign;
+		}
+		
 		/// <summary>
 		/// Projects a given vector onto a specified direction vector.
 		/// </summary>

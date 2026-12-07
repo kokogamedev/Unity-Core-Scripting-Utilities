@@ -106,4 +106,11 @@ editor helper -
 
 #### Fix: `VectorMath.Project2DToPlane` and `VectorExtensions.ProjectToPlane/Unsafe`
 - Corrected incorrect parameter types of ProjectToPlane: xAxis2D and yAxis2D are declared as Vector2 instead of Vector3. Changed to Vector3.
+- 
+---
+## [0.1.5] - 2026-12-07
+
+#### ADDED: `GetAngleOnPlane`
+- Added a new method `GetAngleOnPlane` to calculate the signed angle between two vectors on a specified plane.
+
 ---
