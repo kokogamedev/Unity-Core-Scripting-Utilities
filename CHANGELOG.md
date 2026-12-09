@@ -114,3 +114,9 @@ editor helper -
 - Added a new method `GetAngleOnPlane` to calculate the signed angle between two vectors on a specified plane.
 
 ---
+## [0.1.6] - 2026-12-08
+
+#### FIX: `FileUtilities`
+- Enclosed the AssetDatabase.Refresh() call in conditional compilation directives to prevent errors during unity builds.
+
+---

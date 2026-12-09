@@ -1,6 +1,8 @@
 using System.IO;
 using System.Text.RegularExpressions;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 
 namespace PsigenVision.Utilities.IO
@@ -29,7 +31,10 @@ namespace PsigenVision.Utilities.IO
             
             Directory.CreateDirectory(path);
             Debug.Log($"Directory created at path: {path}");
+            
+            #if UNITY_EDITOR
             AssetDatabase.Refresh(); // Refresh the AssetDatabase if working within Unity's Asset folder
+            #endif
         }
 
         /// <summary>
