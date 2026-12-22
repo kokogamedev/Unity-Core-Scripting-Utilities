@@ -46,3 +46,35 @@ IEnumerator SpawnRoutine()
 - `FloatComparer` uses `Mathf.Epsilon` as its tolerance. Durations differing only by floating-point rounding will share a cache entry; this is intentional.
 
 ---
+### `RoutineHelpers`
+
+#### Overview
+**`RoutineHelpers`** is a collection of utility methods for working with coroutines in Unity. Its primary purpose is to encapsulate very common implementations of coroutines into less verbose methods and reduce boilerplate code.
+
+#### Members
+- **Methods**
+    - `WaitForSeconds Seconds(float seconds)`: Returns a cached `WaitForSeconds` for the given duration. Returns `null` (single-frame wait) if `seconds < 1f / Application.targetFrameRate`.
+    - `IEnumerator WaitToInvoke(float duration, Action onReachedDuration)`: Waits for the specified duration and then invokes the callback.
+    - `IEnumerator WaitToInvoke<T>(float duration, Action<T> onReachedDuration, T arg)`: Waits for the specified duration and then invokes the callback with the provided argument.
+    - `IEnumerator WaitToInvoke<T1, T2>(float duration, Action<T1, T2> onReachedDuration, T1 arg1, T2 arg2)`: Waits for the specified duration and then invokes the callback with the provided arguments.
+    - `IEnumerator WaitToInvoke<T1, T2, T3>(float duration, Action<T1, T2, T3> onReachedDuration, T1 arg1, T2 arg2, T3 arg3)`: Waits for the specified duration and then invokes the callback with the provided arguments.
+    - `IEnumerator WaitToInvoke<T1, T2, T3, T4>(float duration, Action<T1, T2, T3, T4> onReachedDuration, T1 arg1, T2 arg2, T3 arg3, T4 arg4)`: Waits for the specified duration and then invokes the callback with the provided arguments.
+    - `IEnumerator WaitToInvoke<T1, T2, T3, T4, T5>(float duration, Action<T1, T2, T3, T4, T5> onReachedDuration, T1 arg1, T2 arg2, T3 arg3, T4 arg4, T5 arg5)`: Waits for the specified duration and then invokes the callback with the provided arguments.
+
+#### Example Usage
+
+```csharp
+IEnumerator SequencedCoroutine()
+{
+    yield return StartCoroutine(WaitToInvoke(1f, CallElevator));
+    yield return StartCoroutine(WaitToInvoke(4f, SelectFloor, 1));
+    yield return StartCoroutine(WaitToInvoke(2f, OpenDoor));
+    yield return StartCoroutine(WaitToInvoke(1f, CloseDoor));
+    yield return StartCoroutine(WaitToInvoke(0.5f, PlayFX, "DoorCloseSound", particlePrefab));
+}
+```
+
+#### Notes
+- WaitToInvoke methods take in a delegates for callbacks. Passing a delegate has a slightly higher performance cost due to heap allocations and indirect invocation, though the difference is usually negligible unless done at high frequency. Avoid using delegates in hotpaths to if performance begins to suffer.
+
+---

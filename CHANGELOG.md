@@ -143,3 +143,9 @@ editor helper -
 - **`BoundsCylinderConfig`**: Serializable cylindrical volume with `Next(bool)` for random position sampling within a cylinder defined by center, radius, and `Bounds1D` height.
 
 ---
+## [0.1.8] - 2026-12-22
+
+### ADDED to Coroutines Utilities
+- **`RoutineHelpers`**: A utility class for common coroutine operations, including `WaitToInvoke` methods that allow for delayed execution of callbacks.
+
+---
