@@ -314,6 +314,10 @@ Console.WriteLine($"Health: {stats.Health}, Mana: {stats.Mana}");
 
 ### Classes:
 - **`StringExtensions`**
+- **`Bounds1D`**
+- **`BoundsInt1D`**
+- **`Range1D`**
+- **`BoundsCylinderConfig`**
 - **`VectorMath`**
 - **`VectorExtensions`**
 
@@ -1482,6 +1486,143 @@ The **`CommandSO<On, With>`** class is a generalized implementation of the Flywe
   TransformCommand moveCommand = ...;
   moveCommand.Execute(playerTransform, new Vector3(5, 5, 5));
   ```
+
+---
+
+### `Bounds1D`
+
+#### Overview
+**`Bounds1D`** is a serializable struct representing a one-dimensional float range defined by a `lower` and `upper` bound. It supports random sampling within the range, boundary checking, and an optional `fixAtUpperBound` flag that makes `Next()` always return the upper value rather than a random one.
+
+The `negateLowerBound` parameter, available on most methods, negates the stored `lower` value before use — allowing symmetric ranges like `[-x, x]` to be configured from a single positive `lower` field in the Inspector.
+
+#### Members
+- **Methods**:
+    - `float Lower(bool negateLowerBound = false)`: Returns the lower bound, optionally negated.
+    - `float Upper`: Returns the upper bound.
+    - `float Next(bool negateLowerBound = false)`: Returns a random value in `[Lower, Upper]`, or `Upper` if `fixAtUpperBound` is set.
+    - `float Size(bool negateLowerBound = false)`: Returns `Upper - Lower`.
+    - `bool PassedLower(float value, bool negateLowerBound = false)`: Returns `true` if `value < Lower`.
+    - `bool PassedUpper(float value)`: Returns `true` if `value > Upper`.
+    - `bool OutOfBounds(float value, bool negateLowerBound = false)`: Returns `true` if `value` is outside `[Lower, Upper]`.
+- **Constructor**:
+    - `Bounds1D(float lowerBound, float upperBound, bool fixAtUpperBound)`
+
+#### Example Usage
+```c#
+[SerializeField] Bounds1D spawnHeight = new Bounds1D(0.5f, 3f, false);
+
+void SpawnObject()
+{
+    float y = spawnHeight.Next();
+    Instantiate(prefab, new Vector3(0, y, 0), Quaternion.identity);
+}
+
+// Symmetric range: lower = 1f treated as [-1, 1] using negateLowerBound
+[SerializeField] Bounds1D swayRange = new Bounds1D(1f, 1f, false);
+
+float GetSway() => swayRange.Next(negateLowerBound: true);
+```
+
+#### Notes
+- When `fixAtUpperBound` is `true`, `Next()` always returns `upper` regardless of `lower`. Useful for deterministic "max" configurations you may want to randomize later by unchecking the flag.
+- `negateLowerBound` negates the stored `lower` field value itself — it does not negate the return value. `Bounds1D(1f, 5f, false).Next(negateLowerBound: true)` samples from `[-1, 5]`, not `[-5, -1]`.
+
+---
+
+### `BoundsInt1D`
+
+#### Overview
+**`BoundsInt1D`** is the integer equivalent of `Bounds1D`. It supports random integer sampling, boundary checking, and the same `fixAtUpperBound` and `negateLowerBound` mechanics.
+
+> **Important:** `Next()` calls `Random.Range(lower, upper + 1)` because Unity's `Random.Range(int, int)` overload is exclusive on the upper bound. The `+1` ensures `upper` is included in the possible results.
+
+#### Members
+- **Methods**:
+    - `int Next(bool negateLowerBound = false)`: Returns a random integer in `[Lower, Upper]` (inclusive), or `Upper` if `fixAtUpperBound` is set.
+    - `int Size(bool negateLowerBound = false)`: Returns `Upper - Lower`.
+    - `bool PassedLower(float value, bool negateLowerBound = false)`: Returns `true` if `value < Lower`.
+    - `bool PassedUpper(float value)`: Returns `true` if `value > Upper`.
+    - `bool OutOfBounds(float value, bool negateLowerBound = false)`: Returns `true` if `value` is outside `[Lower, Upper]`.
+- **Constructor**:
+    - `BoundsInt1D(int lowerBound, int upperBound, bool fixAtUpperBound)`
+
+#### Example Usage
+```c#
+[SerializeField] BoundsInt1D dropCount = new BoundsInt1D(1, 5, false);
+
+void OnEnemyDeath()
+{
+    int count = dropCount.Next();
+    for (int i = 0; i < count; i++)
+        SpawnDrop();
+}
+```
+
+---
+
+### `Range1D`
+
+#### Overview
+**`Range1D`** is a simplified serializable float range with `From` and `To` values. Unlike `Bounds1D`, it has no random sampling, no `fixAtUpperBound` toggle, and uses `From`/`To` naming. It is intended for use as a threshold or boundary check range where random sampling is not needed.
+
+#### Members
+- **Properties**:
+    - `float From`: The lower bound.
+    - `float To`: The upper bound.
+- **Methods**:
+    - `float Size(bool negateLowerBound = false)`: Returns `To - From` (or `To + From` if `negateLowerBound` is true).
+    - `bool PassedLower(float value, bool negateLowerBound = false)`: Returns `true` if `value < From`.
+    - `bool PassedUpper(float value)`: Returns `true` if `value > To`.
+    - `bool OutOfBounds(float value, bool negateLowerBound = false)`: Returns `true` if `value` falls outside `[From, To]`.
+- **Constructor**:
+    - `Range1D(float fromBound, float toBound)`
+
+#### Example Usage
+```c#
+[SerializeField] Range1D validSpeed = new Range1D(0.5f, 10f);
+
+void Update()
+{
+    if (validSpeed.OutOfBounds(rigidbody.velocity.magnitude))
+        Debug.LogWarning("Speed out of valid range.");
+}
+```
+
+#### Notes
+- Use `Bounds1D` when you need random sampling; use `Range1D` when you only need boundary or threshold checks.
+
+---
+
+### `BoundsCylinderConfig`
+
+#### Overview
+**`BoundsCylinderConfig`** is a serializable struct that defines a cylindrical volume in world space. It is used to randomly sample positions within a cylinder, making it useful for area spawners, scatter zones, or ability area definitions.
+
+#### Members
+- **Properties**:
+    - `Vector3 Center`: The center of the cylinder's base in world space.
+    - `float Radius`: The XZ-plane radius of the cylinder.
+    - `Bounds1D Height`: A `Bounds1D` defining the vertical extent of the cylinder.
+- **Methods**:
+    - `Vector3 Next(bool negateLowerBound)`: Returns a random point inside the cylinder. XZ position is sampled from `Random.insideUnitCircle * Radius`; Y position is sampled from `Height.Next(negateLowerBound)`.
+- **Constructor**:
+    - `BoundsCylinderConfig(Vector3 center, float radius, Bounds1D height)`
+
+#### Example Usage
+```c#
+[SerializeField] BoundsCylinderConfig spawnZone;
+
+void SpawnEnemy()
+{
+    Vector3 spawnPos = spawnZone.Next(negateLowerBound: false);
+    Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
+}
+```
+
+#### Notes
+- Pass `negateLowerBound: true` to `Next()` for symmetric height ranges (e.g. a cylinder that spans both above and below `Center`).
+- The XZ sampling uses `Random.insideUnitCircle`, which distributes uniformly across the disk area, not just the perimeter.
 
 ---
 

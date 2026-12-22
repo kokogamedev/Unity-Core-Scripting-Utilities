@@ -102,6 +102,7 @@ editor helper -
 - Add documentaiton for the new suite of editor scripting utilities.
 
 ---
+
 ## [0.1.4] - 2026-12-07
 
 #### Fix: `VectorMath.Project2DToPlane` and `VectorExtensions.ProjectToPlane/Unsafe`
@@ -118,5 +119,27 @@ editor helper -
 
 #### FIX: `FileUtilities`
 - Enclosed the AssetDatabase.Refresh() call in conditional compilation directives to prevent errors during unity builds.
+
+---
+## [0.1.7] - 2026-12-22
+
+### NEW Collections module
+- **`FastUniqueList<T>`**: Generic collection combining `List<T>` and `HashSet<T>` for O(1) uniqueness checks with zero-overhead indexed iteration. Removal is O(1) (amortized) via swap-back strategy — element order is not preserved after removal.
+
+### NEW Coroutines module
+- **`WaitFor`**: Static utility class caching common coroutine yield instructions (`FixedUpdate`, `EndOfFrame`, `Seconds(float)`) to eliminate repeated allocations. Time-based waits are keyed by duration with `Mathf.Epsilon` floating-point tolerance.
+
+### NEW Orienting module
+- **`EulerPose`**: Serializable struct storing a world-space pose as `Vector3` position + Euler rotation, with `ToPose()` conversion and constructors from `Transform` or `Component`.
+- **`LerpConfig`**: Serializable struct encapsulating curve-driven lerp motion with Duration or Speed rate modes and optional randomized delays via `Bounds1D`.
+- **`ScaledLerpConfig`**: Wraps `LerpConfig` and adds a parallel scale-factor output track driven by an independent `AnimationCurve`.
+- **`QuaternionHelper`**: Static class for axis decomposition — extracts pure X, Y, or Z rotation components from a quaternion, and isolates the planar (Y-axis) rotation delta between two quaternions.
+- **Moved**: `VectorMath` and `VectorExtensions` are now part of the Orienting module.
+
+### ADDED to Common Utilities
+- **`Bounds1D`**: Serializable float range with random sampling, boundary checks, and `fixAtUpperBound` toggle. Supports symmetric ranges via `negateLowerBound`.
+- **`BoundsInt1D`**: Integer equivalent of `Bounds1D`. `Next()` is inclusive on `upper` (uses `Random.Range(lower, upper + 1)`).
+- **`Range1D`**: Simplified float range (From/To) for boundary and threshold checks — no random sampling.
+- **`BoundsCylinderConfig`**: Serializable cylindrical volume with `Next(bool)` for random position sampling within a cylinder defined by center, radius, and `Bounds1D` height.
 
 ---
